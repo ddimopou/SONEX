@@ -2,7 +2,7 @@
 
 **SONEX – [SDN-cOntrolled NEtwork boX ]**
 
-SONEX is a 5G core network emulation tool developed as part of my Master's thesis at the University of Athens [Dept. of Informatics and Telecommunications]. 
+SONEX is a 5G core network emulation tool developed as part of my Master's thesis at University of Athens [Dept. of Informatics and Telecommunications]. 
 The project focuses on developing a tool in the form of a portable emulated network device 
 which is self-managed and self-optimized, and can be connected between any
 real network devices, emulating how the 5G core network performs. This plug &
