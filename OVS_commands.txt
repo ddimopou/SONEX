@@ -1,0 +1,177 @@
+**********************
+** Generic commands **
+**********************
+
+# To enable multiple openflow versions in my bridge:
+$ ovs-vsctl set bridge br0 protocols=OpenFlow10,OpenFlow11,OpenFlow12,OpenFlow13
+
+# By default OpenFlow 1.0 enabled. Use -O to add more:
+$ vs-ofctl -O OpenFlow13 dump-flows br0
+
+## Start miniedit
+$ sudo ~/mininet/examples/miniedit.py
+
+$ ovs-vswitchd --version
+$ sudo ovs-ofctl dump-flows s1
+
+# **START POX** --> pox supports OF v1.0
+$ sudo ~/pox/pox.py forwarding.l2_learning openflow.discovery misc.gephi_topo \ 
+openflow.spanning_tree --no-flood --hold-down host_tracker info.packet_dump \
+samples.pretty_log log.level --DEBUG
+
+$ sudo ~/pox/pox.py forwarding.l2_pairs info.packet_dump samples.pretty_log log.level \
+--DEBUG --address=127.0.0.1 --port=6633 openflow.of_01
+
+# it takes 4-5 sec for POX to update failed link status
+
+############################
+#  Configuring OVS bridges #
+############################
+$ ovs-vsctl add-br mybridge
+$ ovs-vsctl show
+$ ifconfig mybridge up
+
+# ovs-vsctl del-br mybridge
+
+$ ovs-vsctl add-port mybridge eth0
+$ ovs-vsctl show
+$ ifconfig eth0 0
+$ dhclient mybridge
+$ ifconfig
+$ route -n
+$ ip tuntap add mode tap vport1
+$ ip tuntap add mode tap vport2
+$ ifconfig vport1 up
+$ ifconfig vport2 up
+$ ovs-vsctl add-port mybridge vport1 -- add-port mybridge vport2
+$ ovs-vsctl show
+$ ovs-appctl fdb/show br1
+$ ovs-ofctl show mybridge
+$ ovs-ofctl dump-flows mybridge
+$ ovs-vsctl list Bridge     (-->records of different tables in OVS db)
+$ ovs-vsctl list Port | more --> Port details on Ports table
+$ ovs-vsctl list Interface | more   (--> configuration details on Interface table)
+
+$ mininet> dump
+$ ip link ls dev eth0
+
+************************
+** ovs-ofctl commands **
+************************
+$ ovs-ofctl show <bridge>
+$ ovs-ofctl snoop <bridge>
+$ ovs-ofctl dump-flows <bridge> <flow>
+$ ovs-ofctl dump-flows <bridge>
+$ ovs-ofctl dump-ports-desc <bridge> --> port statistics
+$ ovs-ofctl dump-tables-desc <bridge>
+$ ovs-ofctl add-flow <bridge> <flow>
+$ ovs-ofctl del-flows <bridge> <flow>
+
+
+************************************
+** Mininet topology start command **
+************************************
+$ sudo mn --custom mininet/examples/custom_heavy5.py --topo mytopo \ 
+--controller=remote,ip=127.0.0.1,port=6633 --switch ovs,protocols=OpenFlow10
+
+
+***********************************
+** POX installation instructions **
+***********************************
+# In mininet VM:
+$ git clone http://github.com/noxrepo/pox
+$ cd pox
+
+
+***********************
+** Start POX command **
+***********************
+$ sudo ~/pox/pox.py forwarding.l2_pairs info.packet_dump samples.pretty_log log.level \
+--DEBUG --address=127.0.0.1 --port=6633 openflow.of_01
+
+
+******************************************
+** Testbed setup + Flows' configuration **
+******************************************
+# Once VMs boot up, check connectivity between them (Host-Only adapter) and
+# connectivity to internet.
+# --> Open a terminal, connect to mininet-VM (i.e. ssh -Y mn-user@192.168.56.102) and
+# start pox controller:
+
+$ sudo ~/pox/pox.py forwarding.l2_learning openflow.discovery misc.gephi_topo \
+openflow.spanning_tree --no-flood --hold-down host_tracker info.packet_dump \
+samples.pretty_log log.level --DEBUG
+
+
+# Start mininet with custom_heavy5.py and connect it to pox controller running on the
+# same VM (mininet-VM):
+
+$ sudo mn --custom mininet/examples/custom_heavy5.py --topo mytopo \ 
+--controller=remote,ip=127.0.0.1,port=6633 --switch ovs,protocols=OpenFlow10
+
+# (6 OVSs -- s6 acts as main bridge)
+# --> When mininet starts, check: nodes, links, dump
+# --> Open s6 with xterm and execute: ./connect.sh
+# (script to bind to external physical interface enp0s3)
+
+# ** s1 **
+$ sudo ovs-ofctl del-flows s1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s1-eth1 ofport 1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s1-eth2 ofport 2
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s1-eth3 ofport 3
+$ sudo ovs-ofctl add-flow s1 priority=100,in_port=3,actions=output:1
+$ sudo ovs-ofctl add-flow s1 priority=50,in_port=3,actions=output:2
+$ sudo ovs-ofctl dump-flows s1
+
+# ** s2 **
+$ sudo ovs-ofctl del-flows s2
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s2-eth1 ofport 1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s2-eth2 ofport 2
+$ sudo ovs-ofctl add-flow s2 priority=100,in_port=1,actions=output:2
+$ sudo ovs-ofctl dump-flows s2
+
+# ** s3 **
+$ sudo ovs-ofctl del-flows s3
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s3-eth1 ofport 1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s3-eth2 ofport 2
+$ sudo ovs-ofctl add-flow s3 priority=100,in_port=1,actions=output:2
+$ sudo ovs-ofctl dump-flows s3
+
+# ** s4 **
+$ sudo ovs-ofctl del-flows s4
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s4-eth1 ofport 1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s4-eth2 ofport 2
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s4-eth3 ofport 3
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s4-eth4 ofport 4
+$ sudo ovs-ofctl add-flow s4 priority=100,in_port=1,actions=output:3
+$ sudo ovs-ofctl add-flow s4 priority=100,in_port=2,actions=output:3
+$ sudo ovs-ofctl dump-flows s4
+
+# ** s5 **
+$ sudo ovs-ofctl del-flows s5
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s5-eth1 ofport 1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s5-eth2 ofport 2
+$ sudo ovs-ofctl add-flow s5 priority=100,in_port=1,actions=output:2
+$ sudo ovs-ofctl dump-flows s5
+
+# ** s6 **
+$ sudo ovs-ofctl del-flows s6
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s6-eth1 ofport 1
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface s6-eth2 ofport 2
+$ mn-user@mn-ubuntu:~$ sudo ovs-vsctl get Interface enp0s3 ofport 3
+$ sudo ovs-ofctl add-flow s6 priority=100,in_port=3,actions=output:1
+$ sudo ovs-ofctl add-flow s6 priority=100,in_port=2,actions=output:3
+$ sudo ovs-ofctl dump-flows s6
+
+
+**********************
+** Testbed Teardown **
+**********************
+# in mininet vm execute: 
+$ xterm s6
+
+# in s6 switch execute: 
+$ ./disconnect.sh   (--> this will remove s6 bridge from mininet external physical interface)
+
+# exit mininet-VM and execute: 
+$ sudo mn -c
