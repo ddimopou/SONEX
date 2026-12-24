@@ -42,7 +42,7 @@ The main objectives of SONEX are:
 - to develop a 5G network emulation tool
 - to make this tool portable, so that it can be interleaved between any client-server setup
 - the ability to interconnect any real hosts
-- to emulate 5G network conditions, and extract insights on how end-hosts connected to it are affected upon changing 5G network conditions.
+- the ability to extract insights on how end-hosts connected to it are affected upon changing 5G network conditions.
 
 
 ## Architecture
