@@ -23,16 +23,13 @@ configuration and connection to switches in order to have a functional emulated 
 But what if the hosts are not part of the topology as it always happens to be when we
 are talking about real networks and particularly 5G?
 
-SONEX goes beyond the existing mininet capabilities and by leveraging 5G main pillars, SDN & NFV state-of-the-art techniques, provides an
+**SONEX** goes beyond the existing mininet capabilities and by leveraging 5G main pillars, SDN & NFV state-of-the-art techniques, provides an
 implementation where two real hosts, for example two separate Linux-based VMs, are interconnected and exchange data via this portable testbed.
 
-In this way we succeed in having a real black-box network (a "Network in a box") which can be interleaved anywhere into customer network infrastructure, providing the ability to connect multiple
-hosts to our testbed’s external interfaces, administered by different NICs, and establish communication.
+In this way we succeed in having a real black-box network (a "Network in a box") which can be interleaved anywhere into customer network infrastructure, providing the ability to connect multiple hosts to our testbed’s external interfaces, administered by different NICs, and establish communication.
 
 
-This last chapter presents in detail our innovative implemented idea, the so-called
-“Network in a box”. Our approach provides the ability to create a custom network
-topology, as complex as we decide it to be, based on Mininet VM image which is
+SONEX allows the creation of a custom network topology, as complex as we decide it to be, based on Mininet VM image which is
 connected and managed by POX controller (remote controller running on Mininet VM),
 in a portable server configured in a custom way, where we could connect two hosts and
 check how they communicate with each other through a network which always adapts
@@ -40,9 +37,11 @@ to possible changes such as link failures/delays, QoS type etc., exploiting SDN
 capabilities.
 
 
+## Objectives
 The main objectives of SONEX are:
 - to develop a 5G network emulation tool
 - to make this tool portable, so that it can be interleaved between any client-server setup
+- the ability to interconnect any real hosts
 - to emulate 5G network conditions, and extract insights on how end-hosts connected to it are affected upon changing 5G network conditions.
 
 
