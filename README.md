@@ -88,4 +88,4 @@ SONEX/
 
 ## Acknowledgements
 
-This project was developed as part of my thesis at the Dept. of Informatics: https://di.uoa.gr/en.
+This project was developed as part of my thesis at the **Dept. of Informatics**: https://di.uoa.gr/en.
