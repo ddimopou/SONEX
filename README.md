@@ -81,7 +81,7 @@ SONEX/
 ## Technologies
 
 - Python
-- Oracle VM Virtual
+- Oracle VM VirtualBox
 - Mininet
 - OVS / OpenFlow
 - POX controller
